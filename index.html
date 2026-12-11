@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ffb8d9">
+  <title>一起跨年吧 💗</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="ring"></div>
+  <canvas id="bg"></canvas>
+
+  <!-- 第 0 页：开场 -->
+  <section class="page" id="p-intro">
+    <div class="calendar">
+      <div class="cal-top">DEC</div>
+      <div class="cal-day">31</div>
+    </div>
+    <div class="typer" id="typer"></div>
+    <button class="btn-yes btn-next" id="btnNext">所以呢？👉</button>
+    <div class="tap-tip" id="tapTip">轻触屏幕可以快进哦</div>
+  </section>
+
+  <!-- 第 1 页：邀请 -->
+  <section class="page" id="p-ask">
+    <svg class="big-heart" viewBox="0 0 100 90" aria-hidden="true">
+      <defs>
+        <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ff6fa6"/>
+          <stop offset="1" stop-color="#ff3d82"/>
+        </linearGradient>
+      </defs>
+      <path d="M50 88 C20 65 0 48 0 26 C0 10 12 0 26 0 C38 0 46 7 50 16 C54 7 62 0 74 0 C88 0 100 10 100 26 C100 48 80 65 50 88 Z" fill="url(#hg)"/>
+      <ellipse cx="27" cy="22" rx="10" ry="6" fill="#fff" opacity=".35" transform="rotate(-30 27 22)"/>
+    </svg>
+    <h1 class="title">你愿意陪我<br>一起跨年吗？</h1>
+    <p class="sub">把这一年最后的温柔，留给我</p>
+    <button class="btn-yes" id="btnYes">同 意</button>
+    <div class="no-slot"><button class="btn-no" id="btnNo">再想想</button></div>
+    <p class="hint" id="noHint"></p>
+  </section>
+
+  <!-- 第 2 页：选择身份 -->
+  <section class="page" id="p-role">
+    <h1 class="title">你要以什么身份<br>陪我一起跨年</h1>
+    <p class="sub">选一个属于你的位置 📍</p>
+    <div class="roles" id="roles"></div>
+  </section>
+
+  <!-- 第 3 页：新年烟花 -->
+  <section class="page" id="p-final">
+    <canvas id="sky"></canvas>
+    <canvas id="glow"></canvas>
+    <canvas id="fw"></canvas>
+    <canvas id="city"></canvas>
+
+    <div class="countdown" id="countdown"></div>
+    <div class="tap-tip2" id="tapTip2">点一下夜空，放一朵属于你的烟花 ✨</div>
+    <div class="big-count" id="bigCount"></div>
+
+    <div class="card" id="card">
+      <div class="card-to" id="cardTo"></div>
+      <div class="card-msg" id="cardMsg"></div>
+      <div class="card-from" id="cardFrom"></div>
+    </div>
+
+    <div class="actions" id="actions">
+      <button id="btnMore">🎆 再放一波</button>
+      <button id="btnWish">🏮 许个愿</button>
+      <button id="btnReplay">↺ 重来</button>
+    </div>
+
+    <div class="wish-box" id="wishBox">
+      <p class="wish-title">对着烟花许个愿吧 ✨</p>
+      <p class="wish-sub">你的愿望会乘着孔明灯飞上夜空</p>
+      <input id="wishInput" maxlength="10" placeholder="比如：暴富 / 和你在一起" autocomplete="off" enterkeyhint="done">
+      <div class="wish-btns">
+        <button id="wishCancel" class="ghost">算了</button>
+        <button id="wishGo">放飞 🏮</button>
+      </div>
+    </div>
+
+    <button class="sound" id="btnSound" title="声音">🔊</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
