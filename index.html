@@ -13,7 +13,7 @@
 
   <!-- 第 0 页：开场 -->
   <section class="page" id="p-intro">
-    <div class="calendar">
+    <div class="calendar" id="calendar">
       <div class="cal-top">DEC</div>
       <div class="cal-day">31</div>
     </div>
@@ -83,6 +83,32 @@
 
     <button class="sound" id="btnSound" title="声音">🔊</button>
   </section>
+
+  <!-- 隐藏入口：连点开场页日历 3 次弹出专属链接生成器 -->
+  <div class="maker-mask" id="makerMask" aria-hidden="true">
+    <div class="maker-box" id="makerBox">
+      <button class="maker-close" id="mkClose" type="button" aria-label="关闭">✕</button>
+      <p class="maker-title">✨ 定制专属跨年链接</p>
+      <p class="maker-sub">链接会自动编码，发微信 / QQ 不会被截断</p>
+
+      <label class="maker-label" for="mkTo">对方称呼（留空按所选身份显示）</label>
+      <input id="mkTo" maxlength="12" placeholder="比如：小美 / 宝宝" autocomplete="off" enterkeyhint="next">
+
+      <label class="maker-label" for="mkFrom">你的落款（选填）</label>
+      <input id="mkFrom" maxlength="12" placeholder="比如：阿杰 / 想你的我" autocomplete="off" enterkeyhint="done">
+
+      <button class="maker-go" id="mkGen" type="button">生成专属链接 💗</button>
+
+      <div class="maker-res" id="mkRes">
+        <input class="maker-link" id="mkLink" readonly aria-label="生成的专属链接">
+        <p class="maker-tip" id="mkTip"></p>
+        <div class="maker-btns">
+          <button id="mkCopy" type="button">📋 复制链接</button>
+          <button id="mkOpen" type="button" class="primary">👀 直接预览</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

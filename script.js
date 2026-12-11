@@ -183,6 +183,105 @@
     go('p-ask');
   });
 
+  /* ---------- 隐藏入口：连点开场页日历 3 次定制专属链接 ---------- */
+  const makerMask = $('#makerMask');
+  const mkTo = $('#mkTo');
+  const mkFrom = $('#mkFrom');
+  const mkRes = $('#mkRes');
+  const mkLink = $('#mkLink');
+  const mkTip = $('#mkTip');
+  let calClicks = 0;
+  let calTimer = null;
+
+  function buildShareUrl(to, from) {
+    const base = location.href.split('?')[0].split('#')[0];
+    const q = [];
+    if (to) q.push('to=' + encodeURIComponent(to));
+    if (from) q.push('from=' + encodeURIComponent(from));
+    return q.length ? base + '?' + q.join('&') : base;
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) { /* fall back below */ }
+    try {
+      mkLink.focus();
+      mkLink.select();
+      mkLink.setSelectionRange(0, text.length);
+      return document.execCommand('copy');
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function openMaker() {
+    mkTo.value = TO;
+    mkFrom.value = FROM;
+    mkRes.classList.remove('show');
+    mkTip.textContent = '';
+    makerMask.classList.add('show');
+    makerMask.setAttribute('aria-hidden', 'false');
+    setTimeout(() => mkTo.focus(), 100);
+  }
+
+  function closeMaker() {
+    makerMask.classList.remove('show');
+    makerMask.setAttribute('aria-hidden', 'true');
+    mkTo.blur();
+    mkFrom.blur();
+  }
+
+  $('#calendar').addEventListener('click', (e) => {
+    e.stopPropagation();
+    calClicks++;
+    clearTimeout(calTimer);
+    if (calClicks >= 3) {
+      calClicks = 0;
+      openMaker();
+    } else {
+      calTimer = setTimeout(() => { calClicks = 0; }, 1500);
+    }
+  });
+
+  $('#makerBox').addEventListener('click', (e) => e.stopPropagation());
+  makerMask.addEventListener('click', closeMaker);
+  $('#mkClose').addEventListener('click', closeMaker);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && makerMask.classList.contains('show')) closeMaker();
+  });
+  mkTo.addEventListener('keydown', (e) => { if (e.key === 'Enter') mkFrom.focus(); });
+  mkFrom.addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#mkGen').click(); });
+
+  $('#mkGen').addEventListener('click', async () => {
+    const to = mkTo.value.trim().slice(0, 12);
+    const from = mkFrom.value.trim().slice(0, 12);
+    const url = buildShareUrl(to, from);
+    mkLink.value = url;
+    mkRes.classList.add('show');
+    const copied = await copyText(url);
+    const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    mkTip.textContent = (copied ? '已生成并复制到剪贴板，直接发给 Ta 吧 💗' : '已生成！点击下方「复制链接」即可 💗')
+      + (isLocal ? '（提示：当前为本地地址，在 GitHub Pages 正式网址里点 3 下日历即可生成公网链接）' : '');
+  });
+
+  mkLink.addEventListener('click', () => {
+    mkLink.select();
+    mkLink.setSelectionRange(0, mkLink.value.length);
+  });
+
+  $('#mkCopy').addEventListener('click', async () => {
+    const ok = await copyText(mkLink.value);
+    mkTip.textContent = ok ? '复制成功！直接粘贴发到微信 / QQ 就不会断开了 💗' : '请长按上方链接框手动复制哦';
+  });
+
+  $('#mkOpen').addEventListener('click', () => {
+    if (mkLink.value) location.href = mkLink.value;
+  });
+
   /* ============================================================
    * 第 1 页：邀请（“再想想”会逃跑）
    * ============================================================ */
@@ -1289,7 +1388,7 @@
   }
 
   window.addEventListener('resize', () => {
-    if (document.activeElement === wishInput) return;
+    if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
     resizeBg();
     if (current === 'p-final') resizeFinale();
   });
